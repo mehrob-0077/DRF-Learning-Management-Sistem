@@ -6,6 +6,9 @@ class Category(models.Model):
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now=True)
 
+    def __str__(self):
+        return self.name
+
 
 class Video(models.Model):
     name = models.CharField(max_length=200)
@@ -13,7 +16,8 @@ class Video(models.Model):
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now=True)
 
-
+    def __str__(self):
+        return self.name
 
 
 class Course(models.Model):

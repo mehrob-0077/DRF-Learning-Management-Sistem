@@ -6,9 +6,9 @@ from rest_framework.decorators import api_view,permission_classes
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError
 from .serializers import RegisterSerializer
+from rest_framework.permissions import IsAuthenticated
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
-
-
+from .serializers import UserSerializer
 
 @api_view(['POST'])
 @permission_classes([AllowAny])
@@ -54,6 +54,16 @@ def logout_view(request):
     except TokenError:
         return Response({'error': 'Invalid or expired refresh token'}, status=status.HTTP_400_BAD_REQUEST)
     return Response({'message': 'Logged out successfully!'})
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def profile_view(request):
+    data = UserSerializer(request.user).data
+    data["token_username"] = request.auth.get("username")
+    data["balance"] = request.auth.get("balance")
+
+    return Response(data)
 
 
 

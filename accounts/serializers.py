@@ -2,7 +2,7 @@ from rest_framework.serializers import ModelSerializer
 from django.contrib.auth.models import User
 from rest_framework import serializers
 
-class CostumUserSerializer(ModelSerializer):
+class UserSerializer(ModelSerializer):
     class Meta:
         model = User
         fields = ('id','username','password','password2')
@@ -22,7 +22,7 @@ class RegisterSerializer(ModelSerializer):
 
     def create(self,validate_data):
         validate_data.pop("password2")
-        return User.objects.create_user(**validate_data)
+        return User.objects.create_user(**validate_data,balance=100)
     
         
 
