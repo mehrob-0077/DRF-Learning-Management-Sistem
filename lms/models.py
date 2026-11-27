@@ -1,5 +1,5 @@
 from django.db import models
-from django.contrib.auth.models import User
+from accounts.models import CustomUser
 
 class Category(models.Model):
     name = models.CharField(max_length=200)
@@ -23,7 +23,7 @@ class Video(models.Model):
 class Course(models.Model):
     name = models.CharField(max_length=200)
     description = models.TextField()
-    author = models.ForeignKey(User,on_delete=models.CASCADE)
+    author = models.ForeignKey(CustomUser,on_delete=models.CASCADE)
     category = models.ForeignKey(Category,on_delete=models.CASCADE)
     video = models.ForeignKey(Video,on_delete=models.CASCADE)
     price = models.DecimalField(max_digits=12,decimal_places=2)
