@@ -2,6 +2,7 @@ const byId = id => document.getElementById(id);
 const filters = byId('filters');
 const modal = byId('modal');
 const content = byId('modal-content');
+const categoryNames = new Map(Array.from(filters.elements.category.options, option => [option.value, option.textContent]));
 let tokens = JSON.parse(sessionStorage.getItem('academy-session') || 'null');
 let catalogRequest;
 
@@ -54,8 +55,11 @@ function courseCard(course) {
     const card = node('article', '', 'card');
     const name = course.name || 'Курс';
     const cover = node('div', '', 'cover');
-    cover.setAttribute('aria-hidden', 'true');
-    cover.append(node('span', name.trim().slice(0, 2).toUpperCase()));
+    const initials = node('span', name.trim().slice(0, 2).toUpperCase());
+    initials.setAttribute('aria-hidden', 'true');
+    cover.append(initials);
+    const category = categoryNames.get(String(course.category));
+    if (category) cover.append(node('small', category));
     const body = node('div', '', 'card-body');
     const footer = node('div', '', 'card-foot');
     const button = node('button', 'Тафсилот', 'outline');
@@ -77,6 +81,7 @@ async function loadCourses() {
     for (const [key, value] of new FormData(filters)) {
         if (value.trim()) query.set(key, value.trim());
     }
+    byId('clear-filters').hidden = !query.size;
     byId('status').textContent = 'Курсҳо бор мешаванд…';
     byId('count').textContent = '';
     byId('courses').replaceChildren();
@@ -85,7 +90,7 @@ async function loadCourses() {
         if (request.signal.aborted) return;
         const courses = Array.isArray(result) ? result : result.results;
         byId('count').textContent = (result.count ?? courses.length) + ' курс';
-        byId('status').textContent = courses.length ? '' : 'Ягон курс ёфт нашуд.';
+        byId('status').textContent = courses.length ? '' : query.size ? 'Курси мувофиқ ёфт нашуд. Ҷустуҷӯро дигар кун.' : 'Ҳоло курс дастрас нест.';
         byId('courses').replaceChildren(...courses.map(courseCard));
     } catch (error) {
         if (!request.signal.aborted) byId('status').textContent = 'Курсҳоро бор карда натавонистем. Дубора ҷустуҷӯ кун.';
@@ -136,6 +141,11 @@ filters.addEventListener('submit', event => {
     loadCourses();
 });
 filters.elements.category.addEventListener('change', loadCourses);
+byId('clear-filters').addEventListener('click', () => {
+    filters.reset();
+    loadCourses();
+    filters.elements.search.focus();
+});
 byId('close').addEventListener('click', () => modal.close());
 byId('login').addEventListener('click', () => credentialsForm(false));
 byId('register').addEventListener('click', () => credentialsForm(true));
