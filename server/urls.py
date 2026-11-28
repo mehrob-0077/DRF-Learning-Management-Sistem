@@ -18,7 +18,10 @@ from django.contrib import admin
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from django.urls import path,include
 
+from lms.frontend import academy
+
 urlpatterns = [
+    path('', academy, name='academy'),
     path('admin/', admin.site.urls),
     path('accounts/',include('accounts.urls')),
     path('lms/',include('lms.urls')),

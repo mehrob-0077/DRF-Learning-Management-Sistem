@@ -1,0 +1,35 @@
+{% load static %}
+<!doctype html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devora Academy</title>
+<link rel="stylesheet" href="{% static 'academy/main.css' %}">
+<script defer src="{% static 'academy/main.js' %}"></script>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="/"><span class="mark" aria-hidden="true">D</span><span>devora<span class="accent">.</span><small>ACADEMY</small></span></a>
+<nav aria-label="Меню"><a href="#catalog">Курсҳо</a><button class="link" id="profile" hidden>Профил</button><button class="outline" id="login">Ворид шудан</button><button class="solid" id="register">Сабти ном</button><button class="outline" id="logout" hidden>Баромадан</button></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="intro"><p class="kicker">DEVORA ACADEMY</p><h1>Қадами навбатӣ<br>дар <em>омӯзиш.</em></h1><p>Курси мувофиқро пайдо кун ва малакаҳои навро омӯз.</p><a class="solid" href="#catalog">Дидани курсҳо</a></div>
+<div class="art" aria-hidden="true"><div class="orbit one"></div><div class="orbit two"></div><div class="tile"><span>✦</span></div><span class="spark a">✧</span><span class="spark b">+</span><span class="spark c">✦</span></div>
+</section>
+<section id="catalog" class="catalog" aria-labelledby="catalog-title">
+<div class="heading"><div><p class="kicker">КАТАЛОГ</p><h2 id="catalog-title">Ҳамаи курсҳо</h2></div><p id="count"></p></div>
+<form class="toolbar" id="filters">
+<label class="search"><span aria-hidden="true">⌕</span><input type="search" name="search" aria-label="Ҷустуҷӯ аз рӯи номи курс" placeholder="Ҷустуҷӯ аз рӯи номи курс"></label>
+<label class="select"><select name="category" aria-label="Категория"><option value="">Ҳамаи категорияҳо</option>{% for category in categories %}<option value="{{ category.pk }}">{{ category.name }}</option>{% endfor %}</select></label>
+<button class="solid">Ҷустуҷӯ</button>
+</form>
+<p id="status" class="notice" role="status"></p>
+<div id="courses" class="grid"></div>
+</section>
+</main>
+<footer class="wrap footer"><span>Devora Academy</span><a href="/swagger/">Ҳуҷҷатҳои API</a></footer>
+<dialog id="modal" aria-labelledby="modal-title"><div class="dialog-head"><h2 id="modal-title"></h2><button class="outline close" aria-label="Пӯшидан" id="close">×</button></div><div id="modal-content"></div></dialog>
+</body>
+</html>
