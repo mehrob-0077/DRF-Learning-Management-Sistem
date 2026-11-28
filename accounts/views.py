@@ -9,6 +9,8 @@ from .serializers import RegisterSerializer
 from rest_framework.permissions import IsAuthenticated
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 from .serializers import UserSerializer
+from lms.models import Course
+from lms.serializers import CourseSerializers
 
 @api_view(['POST'])
 @permission_classes([AllowAny])
@@ -60,8 +62,8 @@ def logout_view(request):
 @permission_classes([IsAuthenticated])
 def profile_view(request):
     data = UserSerializer(request.user).data
-    data["token_username"] = request.auth.get("username")
-    data["balance"] = request.auth.get("balance")
+    courses = Course.objects.filter(author=request.user)
+    data["created_courses"] = CourseSerializers(courses,many=True).data
 
     return Response(data)
 
