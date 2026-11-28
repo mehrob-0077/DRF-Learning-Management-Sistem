@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from django.contrib.auth import authenticate
 from rest_framework.response import Response
@@ -12,6 +13,7 @@ from .serializers import UserSerializer
 from lms.models import Course
 from lms.serializers import CourseSerializers
 
+@extend_schema(request=RegisterSerializer, responses={201: dict})
 @api_view(['POST'])
 @permission_classes([AllowAny])
 def register_view(request):
