@@ -8,7 +8,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError
 from .serializers import RegisterSerializer
 from rest_framework.permissions import IsAuthenticated
-from rest_framework_simplejwt.serializers import TokenRefreshSerializer
+from rest_framework_simplejwt.serializers import TokenRefreshSerializer,TokenObtainPairSerializer
 from .serializers import UserSerializer
 from lms.models import Course
 from lms.serializers import CourseSerializers
@@ -23,6 +23,7 @@ def register_view(request):
     return Response({'message':"Regiser succesfull!"},status=status.HTTP_201_CREATED)
 
 
+@extend_schema(request=TokenObtainPairSerializer, responses={200: TokenObtainPairSerializer})
 @api_view(['POST'])
 @permission_classes([AllowAny])
 def login_view(request):
