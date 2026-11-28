@@ -4,13 +4,13 @@ from .models import *
 class CategorySerializers(serializers.ModelSerializer):
     class Meta:
         model = Category
-        fields = ['name','is_active']
+        fields = ['id','name','is_active']
 
 
 class VIdeoSerializers(serializers.ModelSerializer):
     class Meta:
         model = Video
-        fields = ['name','video','is_active']
+        fields = ['id','name','video','is_active']
 
 
 class CourseSerializers(serializers.ModelSerializer):

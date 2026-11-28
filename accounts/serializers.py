@@ -5,7 +5,8 @@ from rest_framework import serializers
 class UserSerializer(ModelSerializer):
     class Meta:
         model = CustomUser
-        fields = ('id','username','balance')
+        fields = ('id','username','balance','is_staff')
+        read_only_fields = ('is_staff',)
 
 class RegisterSerializer(ModelSerializer):
     password = serializers.CharField(write_only=True)
